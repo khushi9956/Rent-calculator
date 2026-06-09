@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent Calculator</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+        .container{
+            width:100%;
+            max-width:600px;
+            background:rgba(255,255,255,0.95);
+            border-radius:20px;
+            padding:35px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.15);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        h1{
+            text-align:center;
+            color:#333;
+            margin-bottom:30px;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            color:#555;
+            font-weight:600;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border:2px solid #e5e7eb;
+            border-radius:12px;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#667eea;
+            box-shadow:0 0 10px rgba(102,126,234,0.3);
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            color:white;
+            font-size:18px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:translateY(-3px);
+            box-shadow:0 8px 20px rgba(102,126,234,0.4);
+        }
+
+        .result{
+            margin-top:25px;
+            display:none;
+            background:#f8f9ffc5;
+            border-radius:15px;
+            padding:20px;
+        }
+
+        .show{
+            display:block;
+        }
+
+        .result-item{
+            margin-bottom:15px;
+            padding-bottom:15px;
+            border-bottom:1px solid #ddd;
+        }
+
+        .result-item:last-child{
+            border-bottom:none;
+            margin-bottom:0;
+        }
+
+        .result-label{
+            color:#666;
+            font-size:14px;
+        }
+
+        .result-value{
+            font-size:24px;
+            font-weight:bold;
+            color:#667eea;
+            margin-top:5px;
+        }
+
+        @media(max-width:768px){
+
+            .container{
+                padding:20px;
+            }
+
+            h1{
+                font-size:28px;
+            }
+
+            .result-value{
+                font-size:20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💰 Rent Calculator</h1>
+
+    <form id="rentForm">
+
+        <div class="form-group">
+            <label>Monthly Rent</label>
+            <input type="number" id="monthlyRent" placeholder="Enter Monthly Rent" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of People</label>
+            <input type="number" id="numPeople" placeholder="Enter Number of People" required>
+        </div>
+
+        <div class="form-group">
+            <label>Food Expenses</label>
+            <input type="number" id="food" placeholder="Enter Food Expenses" required>
+        </div>
+
+        <div class="form-group">
+            <label>Electricity Units Consumed</label>
+            <input type="number" id="electricity_spend" placeholder="Enter Units Consumed" required>
+        </div>
+
+        <div class="form-group">
+            <label>Electricity Charge Per Unit</label>
+            <input type="number" id="charge_per_unit" placeholder="Enter Charge Per Unit" required>
+        </div>
+
+        <button type="submit">Calculate Share</button>
+
+    </form>
+
+    <div class="result" id="result">
+
+        <div class="result-item">
+            <div class="result-label">⚡ Electricity Bill</div>
+            <div class="result-value" id="electricityBill">₹0</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-label">🏠 Total Monthly Expense</div>
+            <div class="result-value" id="totalCost">₹0</div>
+        </div>
+
+        <div class="result-item">
+            <div class="result-label">👤 Per Person Share</div>
+            <div class="result-value" id="perPersonCost">₹0</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("rentForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let rent = parseFloat(document.getElementById("monthlyRent").value) || 0;
+    let people = parseInt(document.getElementById("numPeople").value) || 1;
+    let food = parseFloat(document.getElementById("food").value) || 0;
+    let units = parseFloat(document.getElementById("electricity_spend").value) || 0;
+    let charge = parseFloat(document.getElementById("charge_per_unit").value) || 0;
+
+    let electricityBill = units * charge;
+
+    let totalExpense = rent + food + electricityBill;
+
+    let perPerson = totalExpense / people;
+
+    document.getElementById("electricityBill").innerHTML =
+        "₹" + electricityBill.toLocaleString("en-IN");
+
+    document.getElementById("totalCost").innerHTML =
+        "₹" + totalExpense.toLocaleString("en-IN");
+
+    document.getElementById("perPersonCost").innerHTML =
+        "₹" + perPerson.toLocaleString("en-IN");
+
+    document.getElementById("result").classList.add("show");
+});
+
+</script>
+
+</body>
+</html>
